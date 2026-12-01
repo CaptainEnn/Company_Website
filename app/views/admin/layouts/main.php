@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="<?= e(base_url('assets/css/tailadmin.css')) ?>">
   <link rel="stylesheet" href="<?= e(base_url('assets/css/style.css')) ?>">
   <script src="<?= e(base_url('assets/js/main.js')) ?>" defer></script>
+  <script src="<?= e(base_url('assets/js/shop-pages.js')) ?>" defer></script>
+  <link rel="stylesheet" href="<?= e(base_url('assets/css/shop-admin.css')) ?>">
 </head>
 <body class="admin-page">
   <a class="skip-link" href="#main">Đến nội dung chính</a>
