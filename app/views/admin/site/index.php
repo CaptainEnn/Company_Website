@@ -1,0 +1,5 @@
+<h1><?= e($title) ?></h1><p>Update the public home and contact pages. Changes appear immediately.</p>
+<section class="panel"><form method="post" enctype="multipart/form-data" action="<?= e(base_url('admin/site')) ?>" data-shop-validate><?= Csrf::field() ?>
+<?php foreach($fields as $key=>$field): ?><label for="<?= e($key) ?>"><?= e($field[0]) ?></label><?php if($field[1]>255): ?><textarea class="shop-admin-textarea" id="<?= e($key) ?>" name="<?= e($key) ?>" maxlength="<?= e($field[1]) ?>" rows="4" required><?= e($values[$key]) ?></textarea><?php else: ?><input id="<?= e($key) ?>" name="<?= e($key) ?>" type="<?= $key==='contact_email'?'email':($key==='contact_phone'?'tel':'text') ?>" <?= $key==='contact_phone'?'data-phone':'' ?> maxlength="<?= e($field[1]) ?>" value="<?= e($values[$key]) ?>" <?= !in_array($key,['contact_phone','contact_address','contact_hours'],true)?'required':'' ?>><?php endif; ?><?php endforeach; ?>
+<?php foreach(['logo'=>'Brand logo','home_image'=>'Home banner','contact_image'=>'Contact image'] as $imageKey=>$imageLabel) require __DIR__.'/image.php'; ?>
+<button type="submit">Save settings</button></form></section>
