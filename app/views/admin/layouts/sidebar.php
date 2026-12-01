@@ -3,10 +3,13 @@
   <nav aria-label="Quản trị">
     <ul>
       <li>
-        <a class="menu-item menu-item-active" href="<?= e(base_url('admin/users')) ?>">
+        <a class="menu-item<?= strpos(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/admin/users') !== false ? ' menu-item-active' : '' ?>" href="<?= e(base_url('admin/users')) ?>">
           <span class="menu-item-text">Người dùng</span>
         </a>
       </li>
+      <?php foreach (['admin/site'=>'Home & contact settings','admin/contacts'=>'Customer contacts','admin/about'=>'About page','admin/faq'=>'FAQs'] as $path=>$label): ?>
+      <li><a class="menu-item<?= strpos(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/'.$path) !== false ? ' menu-item-active' : '' ?>" href="<?= e(base_url($path)) ?>"><span class="menu-item-text"><?= e($label) ?></span></a></li>
+      <?php endforeach; ?>
     </ul>
   </nav>
 </aside>

@@ -1,2 +1,10 @@
 <?php
-// Routes của module: faq
+Router::get('/faq','ShopPagesController@faq');
+Router::get('/admin/faq','AdminShopController@faqs',['requireAdmin']);
+Router::get('/admin/faq/content','AdminShopController@faqContent',['requireAdmin']);
+Router::post('/admin/faq/content','AdminShopController@saveFaqContent',['requireAdmin']);
+Router::get('/admin/faq/create','AdminShopController@createFaq',['requireAdmin']);
+Router::post('/admin/faq/create','AdminShopController@insertFaq',['requireAdmin']);
+Router::get('/admin/faq/{id}','AdminShopController@editFaq',['requireAdmin']);
+Router::post('/admin/faq/{id}/edit','AdminShopController@updateFaq',['requireAdmin']);
+Router::post('/admin/faq/{id}/delete','AdminShopController@deleteFaq',['requireAdmin']);

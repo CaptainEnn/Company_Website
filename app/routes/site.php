@@ -1,2 +1,9 @@
 <?php
-// Routes của module: site
+Router::get('/contact','ShopPagesController@contact');
+Router::post('/contact','ShopPagesController@send');
+Router::get('/admin/site','AdminShopController@settings',['requireAdmin']);
+Router::post('/admin/site','AdminShopController@saveSettings',['requireAdmin']);
+Router::get('/admin/contacts','AdminShopController@contacts',['requireAdmin']);
+Router::get('/admin/contacts/{id}','AdminShopController@contact',['requireAdmin']);
+Router::post('/admin/contacts/{id}/status','AdminShopController@contactStatus',['requireAdmin']);
+Router::post('/admin/contacts/{id}/delete','AdminShopController@deleteContact',['requireAdmin']);

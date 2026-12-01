@@ -39,3 +39,9 @@ docs/          # phân công, quy trình git, báo cáo
 
 ## Tài liệu
 [Phân công](docs/TASKS.md) · [Quy trình Git](docs/GIT_WORKFLOW.md) · [Đóng góp](CONTRIBUTING.md)
+
+## Công việc riêng #1 và #2 — ShopZone
+
+Đã bổ sung module Home, Contact, About, FAQ và quản trị nội dung/liên hệ/FAQ trên các migration 002–003 hiện có. Sau khi cài đặt CSDL, import `database/shop-pages-demo.sql` để có nội dung mẫu (không chạy lại migration 006 nếu đã áp dụng). Cấu hình thông tin và ảnh thực tế tại `/admin/site`.
+
+Xem [hướng dẫn tích hợp, URL và kịch bản kiểm thử](docs/report/phan-rieng-1-2.md). Chạy smoke test không cần CSDL: `php tests/shop-pages-smoke.php`. Route `/products`, `/news` do phần #3/#4 cung cấp.
