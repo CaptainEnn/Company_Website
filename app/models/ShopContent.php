@@ -4,7 +4,7 @@ class ShopContent extends Model
     public static function fields()
     {
         return [
-            'company_name'=>['Brand name',80,'ShopZone'],
+            'company_name'=>['Brand name',80,'Fashion Center'],
             'home_title'=>['Home headline',200,'Discover More Before You Buy'],
             'home_intro'=>['Home introduction',2000,'Explore electronics, clothing and accessories for everyday life.'],
             'contact_title'=>['Contact headline',200,'We are here to help'],

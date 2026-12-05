@@ -14,12 +14,28 @@ class Upload
         }
         if ($file['size'] > config('upload.max_size')) return [false, 'Tệp ảnh quá lớn.'];
 
-        $info = @getimagesize($file['tmp_name']);
         $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
-        $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-        if (!$info || !isset($ext[$mime]) || $info['mime'] !== $mime
-            || $info[0] > 4096 || $info[1] > 4096) {
-            return [false, 'Chỉ chấp nhận JPEG, PNG hoặc WebP tối đa 4096 × 4096 pixel.'];
+        $ext = [
+            'image/jpeg' => 'jpg',
+            'image/png'  => 'png',
+            'image/webp' => 'webp',
+            'image/svg+xml' => 'svg',
+        ];
+
+        if (!isset($ext[$mime])) {
+        return [false, 'Chỉ chấp nhận JPEG, PNG, WebP hoặc SVG.'];
+        }
+
+        if ($mime !== 'image/svg+xml') {
+            $info = @getimagesize($file['tmp_name']);
+            if (!$info || $info['mime'] !== $mime || $info[0] > 4096 || $info[1] > 4096) {
+                return [false, 'Ảnh tối đa 4096 × 4096 pixel.'];
+            }
+        } else {
+            $svg = @file_get_contents($file['tmp_name']);
+            if ($svg === false || stripos($svg, '<svg') === false) {
+                return [false, 'File SVG không hợp lệ.'];
+            }
         }
         $name = bin2hex(random_bytes(12)) . '.' . $ext[$mime];
         $dest = BASE_PATH . "/public/uploads/$subDir/$name";

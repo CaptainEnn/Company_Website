@@ -21,7 +21,7 @@ class AdminShopController extends Controller
         foreach(ShopContent::fields() as $key=>$field) { $v[$key]=$this->input($key); $validator->max($key,$v[$key],$field[1],$field[0]); if(!in_array($key,['contact_phone','contact_address','contact_hours'],true)) $validator->required($key,$v[$key],$field[0]); }
         $validator->email('contact_email',$v['contact_email'])->phone('contact_phone',$v['contact_phone']); $errors=$validator->errors();
         if(!$errors) foreach(['logo','home_image','contact_image'] as $key) { $v[$key]=$this->image($key,$old[$key]??'',$errors); if($errors) break; }
-        if($errors) { foreach(['logo','home_image','contact_image'] as $key) { if(!empty($v[$key]) && $v[$key]!==($old[$key]??'') && preg_match('#^uploads/site/[a-f0-9]{24}\.(jpg|png|webp)$#D',$v[$key])) @unlink(BASE_PATH.'/public/'.$v[$key]); } http_response_code(422); return $this->settings($errors,array_intersect_key($v,ShopContent::fields())); }
+        if($errors) { foreach(['logo','home_image','contact_image'] as $key) { if(!empty($v[$key]) && $v[$key]!==($old[$key]??'') && preg_match('#^uploads/site/[a-f0-9]{24}\.(jpg|png|webp|svg)$#D',$v[$key])) @unlink(BASE_PATH.'/public/'.$v[$key]); } http_response_code(422); return $this->settings($errors,array_intersect_key($v,ShopContent::fields())); }
         $model->saveSettings($v); $this->done('admin/site');
     }
     public function contacts()
