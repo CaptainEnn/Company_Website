@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopZone Blog</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>ShopZone <span>Blog</span></h1>
+
+        <nav>
+            <a href="index.html">Blog Home</a>
+            <a href="../product_website/index.html">Shop Store</a>
+        </nav>
+    </header>
+
+    <main class="post-container">
+
+        <a href="index.html" class="back-link">
+            ← Back to Articles
+        </a>
+
+        <article id="postContent"></article>
+
+        <div id="productLink"></div>
+
+    </main>
+
+    <section class="comments-section">
+
+        <h2>Reviews & Comments</h2>
+
+        <div class="rating-summary">
+            <h3 id="averageRating">0.0 / 5</h3>
+            <p id="totalRatings">No ratings yet</p>
+        </div>
+
+        <form id="commentForm" method="POST">
+
+            <h3>Leave a comment</h3>
+
+            <label for="commentName">Your name</label>
+            <input
+                type="text"
+                id="commentName"
+                name="name"
+                maxlength="100"
+                required
+            >
+
+            <label for="commentRating">Your rating</label>
+            <select id="commentRating" name="rating" required>
+                <option value="">Select a rating</option>
+                <option value="5">★★★★★ - Excellent</option>
+                <option value="4">★★★★ - Very good</option>
+                <option value="3">★★★ - Average</option>
+                <option value="2">★★ - Poor</option>
+                <option value="1">★ - Very poor</option>
+            </select>
+
+            <label for="commentText">Your comment</label>
+            <textarea
+                id="commentText"
+                name="comment"
+                maxlength="2000"
+                required
+            ></textarea>
+
+            <button type="submit">Submit Review</button>
+
+            <p id="commentMessage"></p>
+
+        </form>
+
+        <h3>Visitor Comments</h3>
+
+        <div id="commentsList">
+            Loading comments...
+        </div>
+
+    </section>
+    <footer>
+        <h3>ShopZone Blog</h3>
+        <p>Helping you discover the right products.</p>
+        <p>© 2026 ShopZone. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js?v=2"></script>
+    <script src="comments.js?v=2"></script>
+
+</body>
+</html>
