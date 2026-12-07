@@ -4,9 +4,9 @@
     <a class="brand" href="<?= e(base_url()) ?>"><?php if (!empty($shop['logo'])): ?><img class="shop-logo" src="<?= e(base_url($shop['logo'])) ?>" alt=""><?php endif; ?><?= e($shop['company_name'] ?? config('app.name')) ?></a>
     <nav aria-label="Điều hướng chính">
       <a href="<?= e(base_url()) ?>"><?= isset($shop) ? 'Home' : 'Trang chủ' ?></a>
-      <a href="<?= e(base_url('products')) ?>">Products</a>
+      <a href="../task3-4/Shopzone/product_website/index.html">Shop Store</a>
       <a href="<?= e(base_url('about')) ?>">About</a>
-      <a href="<?= e(base_url('news')) ?>">Journal</a>
+      <a href="../task3-4/Shopzone/blogpost_website/index.html"s>News</a>
       <a href="<?= e(base_url('faq')) ?>">FAQ</a>
       <a href="<?= e(base_url('contact')) ?>">Contact</a>
       <?php if ($visitor): ?>
