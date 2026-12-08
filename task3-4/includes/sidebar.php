@@ -36,12 +36,12 @@
         class="block p-3 rounded-lg hover:bg-gray-100">
             Blog Comments
         </a>
-        <hr>
+        
         <a href="../../public/admin/users"
            class="block p-3 rounded-lg hover:bg-gray-100">
             Website Management
         </a>
-
+        <hr>
         <a href="../Shopzone/product_website/index.html"
            class="block p-3 rounded-lg hover:bg-gray-100">
             View Store
