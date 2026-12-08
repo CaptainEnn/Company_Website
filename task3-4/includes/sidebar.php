@@ -38,7 +38,7 @@
         </a>
         <hr>
 
-        <a href="../product_website/index.html"
+        <a href="../Shopzone/product_website/index.html"
            class="block p-3 rounded-lg hover:bg-gray-100">
             View Store
         </a>
