@@ -5,10 +5,10 @@ PHP thuần (≥ 7.0, **không framework/CMS**), MVC tự viết, MySQL, HTML5/C
 ## Thành viên
 | TV | Họ tên | MSSV | Email | Công việc riêng |
 |----|--------|------|-------|-----------------|
-| A |  |  |  | #1 Trang chủ, Liên hệ |
-| B |  |  |  | #2 Giới thiệu, Hỏi/đáp |
-| C |  |  |  | #3 Sản phẩm, Giỏ hàng |
-| D |  |  |  | #4 Tin tức, Bình luận |
+| A | Nguyễn Đình Khôi Nguyên | 2053278 | nguyen.nguyentk24lk@gmail.com | #1 Trang chủ, Liên hệ |
+| B | Nguyễn Đình Khôi Nguyên | 2053278 | nguyen.nguyentk24lk@gmail.com | #2 Giới thiệu, Hỏi/đáp |
+| C | Lê Công Thành Nhân | 2450028 | nhan.lecsmajor@hcmut.edu.vn | #3 Sản phẩm, Giỏ hàng |
+| D | Lê Công Thành Nhân | 2450028 | nhan.lecsmajor@hcmut.edu.vn | #4 Tin tức, Bình luận |
 
 ## Cài đặt trên XAMPP
 
@@ -40,7 +40,7 @@ docs/          # phân công, quy trình git, báo cáo
 ## Tài liệu
 [Phân công](docs/TASKS.md) · [Quy trình Git](docs/GIT_WORKFLOW.md) · [Đóng góp](CONTRIBUTING.md)
 
-## Công việc riêng #1 và #2 — ShopZone
+## Công việc riêng #1 và #2 — Fashion Center
 
 Đã bổ sung module Home, Contact, About, FAQ và quản trị nội dung/liên hệ/FAQ trên các migration 002–003 hiện có. Sau khi cài đặt CSDL, import `database/shop-pages-demo.sql` để có nội dung mẫu (không chạy lại migration 006 nếu đã áp dụng). Cấu hình thông tin và ảnh thực tế tại `/admin/site`.
 
