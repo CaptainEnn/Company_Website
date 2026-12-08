@@ -4,7 +4,7 @@ class ShopContent extends Model
     public static function fields()
     {
         return [
-            'company_name'=>['Brand name',80,'ShopZone'],
+            'company_name'=>['Brand name',80,'Fashion Center'],
             'home_title'=>['Home headline',200,'Discover More Before You Buy'],
             'home_intro'=>['Home introduction',2000,'Explore electronics, clothing and accessories for everyday life.'],
             'contact_title'=>['Contact headline',200,'We are here to help'],
@@ -32,7 +32,7 @@ class ShopContent extends Model
     public function page($slug)
     {
         $row=$this->query('SELECT * FROM pages WHERE slug=?',[$slug])->fetch();
-        return $row ?: ($slug==='about' ? ['title'=>'Shopping made simpler','body'=>"ShopZone brings together everyday essentials, electronics and fashion.\nOur goal is to make discovering products simple and convenient.",'image_path'=>'','meta_description'=>'Discover the ShopZone story.'] : ['title'=>'Frequently asked questions','body'=>'Find answers to common questions about shopping with ShopZone.','image_path'=>'','meta_description'=>'Answers to common ShopZone questions.']);
+        return $row ?: ($slug==='about' ? ['title'=>'Shopping made simpler','body'=>"Fashion Center brings together everyday essentials, electronics and fashion.\nOur goal is to make discovering products simple and convenient.",'image_path'=>'','meta_description'=>'Discover the Fashion Center story.'] : ['title'=>'Frequently asked questions','body'=>'Find answers to common questions about shopping with Fashion Center.','image_path'=>'','meta_description'=>'Answers to common Fashion Center questions.']);
     }
     public function savePage($slug,$v)
     {

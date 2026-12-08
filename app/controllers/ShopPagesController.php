@@ -4,7 +4,7 @@ class ShopPagesController extends Controller
     public function contact($errors=[],$values=[])
     {
         $user=Auth::user();
-        $this->view('contact/index',['title'=>'Contact','metaDesc'=>'Contact ShopZone customer support.','shop'=>(new ShopContent())->settings(),'errors'=>$errors,'values'=>$values+['name'=>$user['name']??'','email'=>$user['email']??'','phone'=>$user['phone']??'','subject'=>'','message'=>'']]);
+        $this->view('contact/index',['title'=>'Contact','metaDesc'=>'Contact Fashion Center customer support.','shop'=>(new ShopContent())->settings(),'errors'=>$errors,'values'=>$values+['name'=>$user['name']??'','email'=>$user['email']??'','phone'=>$user['phone']??'','subject'=>'','message'=>'']]);
     }
     public function send()
     {

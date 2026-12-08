@@ -5,8 +5,8 @@ class AccountForm
     public static function details($name, $email, $phone = '')
     {
         return (new Validator())
-            ->required('name', $name, 'Họ tên')
-            ->max('name', $name, 100, 'Họ tên')
+            ->required('name', $name, 'Full name')
+            ->max('name', $name, 100, 'Full name')
             ->email('email', $email)
             ->phone('phone', $phone);
     }

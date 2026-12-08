@@ -1,4 +1,4 @@
-const API_BASE = '/Company_Website/task3-4/api'
+const API_BASE = '../../api'
 // Load shopping cart
 async function loadCart() {
 

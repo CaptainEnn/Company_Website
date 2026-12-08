@@ -5,7 +5,7 @@ class AuthController extends Controller
     public function registerForm($values = [], $errors = [])
     {
         $this->view('auth/register', [
-            'title' => 'Đăng ký', 'values' => $values, 'errors' => $errors, 'noIndex' => true,
+            'title' => 'Sign up', 'values' => $values, 'errors' => $errors, 'noIndex' => true,
         ]);
     }
 
@@ -25,17 +25,17 @@ class AuthController extends Controller
 
         if (!(new User())->create($name, $email, $password)) {
             http_response_code(422);
-            return $this->registerForm($values, ['email' => 'Email đã được sử dụng.']);
+            return $this->registerForm($values, ['email' => 'This email is already in use.']);
         }
 
-        $this->flash('success', 'Đăng ký thành công. Bạn có thể đăng nhập.');
+        $this->flash('success', 'Registration successful. You can now sign in.');
         $this->redirect('login');
     }
 
     public function loginForm($email = '', $errors = [])
     {
         $this->view('auth/login', [
-            'title' => 'Đăng nhập', 'values' => ['email' => $email], 'errors' => $errors, 'noIndex' => true,
+            'title' => 'Sign in', 'values' => ['email' => $email], 'errors' => $errors, 'noIndex' => true,
         ]);
     }
 
@@ -48,7 +48,7 @@ class AuthController extends Controller
         }));
         if (count($attempts) >= 8) {
             http_response_code(429);
-            return $this->loginForm($email, ['login' => 'Vui lòng thử lại sau vài phút.']);
+            return $this->loginForm($email, ['login' => 'Please try again in a few minutes.']);
         }
         $attempts[] = time();
         $_SESSION['login_attempts'] = $attempts;
@@ -62,7 +62,7 @@ class AuthController extends Controller
             '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.';
         if (!password_verify($valid ? $password : '', $hash) || !$user || $user['status'] !== 'active') {
             http_response_code(422);
-            return $this->loginForm($email, ['login' => 'Thông tin đăng nhập không hợp lệ hoặc tài khoản đã bị khóa.']);
+            return $this->loginForm($email, ['login' => 'Invalid credentials or the account is locked.']);
         }
 
         Auth::login($user);
@@ -72,7 +72,7 @@ class AuthController extends Controller
     public function logout()
     {
         Auth::logout();
-        $this->flash('success', 'Bạn đã đăng xuất.');
+        $this->flash('success', 'You have signed out.');
         $this->redirect('login');
     }
 }

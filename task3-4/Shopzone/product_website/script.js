@@ -5,7 +5,7 @@
 
 let products = [];
 
-const API_BASE = '/Company_Website/task3-4/api';
+const API_BASE = '../../api';
 
 
 // ==========================================
@@ -52,7 +52,9 @@ async function loadProducts() {
 
         // Display products only on homepage
         if (document.getElementById("productList")) {
-            displayProducts(products);
+            const input = document.getElementById("searchInput");
+            if (input) input.value = new URLSearchParams(location.search).get("q") || "";
+            searchProducts();
         }
 
         return products;

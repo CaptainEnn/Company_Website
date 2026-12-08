@@ -1,2 +1,2 @@
-<h1>Không tìm thấy trang</h1>
-<p><a href="<?= e(base_url()) ?>">Về trang chủ</a></p>
+<h1>Page not found</h1>
+<p><a href="<?= e(base_url()) ?>">Back to Home</a></p>

@@ -27,3 +27,11 @@ function base_url($path = '') {
     return $base . '/' . ltrim($path, '/');
 }
 
+
+// Static storefront is a sibling of public/, not a PHP MVC route.
+function storefront_url($page = 'products') {
+    $root = dirname(rtrim(base_url(), '/'));
+    $root = $root === '/' || $root === '.' ? '' : $root;
+    $folder = $page === 'news' ? 'blogpost_website' : 'product_website';
+    return $root . '/task3-4/Shopzone/' . $folder . '/index.html';
+}

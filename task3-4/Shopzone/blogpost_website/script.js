@@ -178,7 +178,7 @@ async function loadSinglePost() {
 
         const post = data.post;
 
-        document.title = `${post.title} - ShopZone Blog`;
+        document.title = `${post.title} - Fashion Center Blog`;
 
         content.innerHTML = '';
 
@@ -221,7 +221,7 @@ async function loadSinglePost() {
 
                 const description = document.createElement('p');
                 description.textContent =
-                    'Check out the related product available in our ShopZone store.';
+                    'Check out the related product available in our Fashion Center store.';
 
                 const link = document.createElement('a');
                 link.href =

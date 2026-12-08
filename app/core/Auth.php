@@ -68,7 +68,7 @@ class Auth
         self::requireMember();
         if (!self::isAdmin()) {
             http_response_code(403);
-            exit('403 — Bạn không có quyền quản trị.');
+            exit('403 — Administrator access is required.');
         }
     }
 

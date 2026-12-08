@@ -30,7 +30,7 @@ class Router
         }
         http_response_code(404);
         $viewFile = BASE_PATH . '/app/views/errors/404.php';
-        $title = 'Không tìm thấy trang';
+        $title = 'Page not found';
         $noIndex = true;
         require BASE_PATH . '/app/views/layouts/main.php';
     }
