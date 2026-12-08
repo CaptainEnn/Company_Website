@@ -2,7 +2,7 @@
 <aside class="w-64 bg-white border-r p-5 md:block">
 
     <h2 class="text-2xl font-bold text-blue-600 mb-8">
-        ShopZone
+        Fashion Center
     </h2>
 
     <nav class="space-y-3">
