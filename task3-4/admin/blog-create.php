@@ -129,11 +129,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <select name="category" required
                 class="w-full border rounded-lg p-3">
             <option value="">Select category</option>
-            <option>Electronics</option>
-            <option>Clothing</option>
+            <option>Shirt</option>
+            <option>Pants</option>
+            <option>Sneaker</option>
+            <option>Boots</option>
+            <option>Suit</option>
             <option>Accessories</option>
-            <option>Buying Guides</option>
-            <option>Reviews</option>
         </select>
     </div>
 

@@ -14,7 +14,7 @@ $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <div class="flex justify-between items-center mb-6">
     <div>
         <h2 class="text-2xl font-bold">Blog Posts</h2>
-        <p class="text-gray-500">Manage your ShopZone articles.</p>
+        <p class="text-gray-500">Manage your Fashion Center articles.</p>
     </div>
 
     <a href="blog-create.php"
