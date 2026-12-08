@@ -129,19 +129,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <select name="category" required
                 class="w-full border rounded-lg p-3">
             <option value="">Select category</option>
-            <option>Shirt</option>
-            <option>Pants</option>
-            <option>Sneaker</option>
-            <option>Boots</option>
-            <option>Suit</option>
+            <option>Electronics</option>
+            <option>Clothing</option>
             <option>Accessories</option>
+            <option>Buying Guides</option>
+            <option>Reviews</option>
         </select>
     </div>
 
     <div>
         <label class="block mb-1 font-medium">Author *</label>
         <input type="text" name="author"
-               value="ShopZone Editorial Team" required
+               value="Fashion Center Editorial Team" required
                class="w-full border rounded-lg p-3">
     </div>
 

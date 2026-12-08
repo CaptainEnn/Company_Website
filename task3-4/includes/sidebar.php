@@ -2,7 +2,7 @@
 <aside class="w-64 bg-white border-r p-5 md:block">
 
     <h2 class="text-2xl font-bold text-blue-600 mb-8">
-        ShopZone
+        Fashion Center
     </h2>
 
     <nav class="space-y-3">
@@ -37,8 +37,12 @@
             Blog Comments
         </a>
         <hr>
+        <a href="../../public/admin/users"
+           class="block p-3 rounded-lg hover:bg-gray-100">
+            Website Management
+        </a>
 
-        <a href="../product_website/index.html"
+        <a href="../Shopzone/product_website/index.html"
            class="block p-3 rounded-lg hover:bg-gray-100">
             View Store
         </a>

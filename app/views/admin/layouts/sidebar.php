@@ -10,6 +10,11 @@
       <?php foreach (['admin/site'=>'Home & contact settings','admin/contacts'=>'Customer contacts','admin/about'=>'About page','admin/faq'=>'FAQs'] as $path=>$label): ?>
       <li><a class="menu-item<?= strpos(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/'.$path) !== false ? ' menu-item-active' : '' ?>" href="<?= e(base_url($path)) ?>"><span class="menu-item-text"><?= e($label) ?></span></a></li>
       <?php endforeach; ?>
+      <li>
+        <a class="menu-item" href="<?= e(dirname(rtrim(base_url(), '/')) . '/task3-4/admin/index.php') ?>">
+          <span class="menu-item-text">Shop Management</span>
+        </a>
+      </li>
     </ul>
   </nav>
 </aside>
