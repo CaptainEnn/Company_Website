@@ -10,6 +10,42 @@ let cartIsEmpty = false;
 function formatPrice(price) {
     return Number(price).toLocaleString('en-US') + ' VND';
 }
+// ==========================================
+// AUTO-FILL CUSTOMER INFORMATION
+// ==========================================
+function prefillCustomerInformation() {
+
+    const savedCustomer = localStorage.getItem(
+        "fashionCenterCustomer"
+    );
+
+    if (!savedCustomer) {
+        return;
+    }
+
+    try {
+
+        const customer = JSON.parse(savedCustomer);
+
+        document.getElementById("customerName").value =
+            customer.name || "";
+
+        document.getElementById("customerEmail").value =
+            customer.email || "";
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load customer information:",
+            error
+        );
+
+    }
+}
+
+// Fill customer information when checkout opens
+prefillCustomerInformation();
+
 
 async function loadCheckoutCart() {
     try {

@@ -247,7 +247,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <div class="flex gap-3">
         <button type="submit"
-                class="bg-blue-600 text-black px-5 py-2 rounded-lg">
+                class="bg-blue-600 text-white px-5 py-2 rounded-lg">
             Save Changes
         </button>
 

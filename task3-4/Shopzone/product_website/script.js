@@ -283,13 +283,148 @@ function sortProducts() {
 
 
 // ==========================================
+// CUSTOMER INFORMATION MODAL
+// ==========================================
+
+function showCustomerModal() {
+
+    return new Promise((resolve) => {
+
+        const modal = document.createElement("div");
+
+        modal.className = "customer-modal-overlay";
+
+        modal.innerHTML = `
+            <div class="customer-modal">
+
+                <div class="customer-modal-header">
+                    <h2>Fashion Center</h2>
+                    <button type="button" class="modal-close">&times;</button>
+                </div>
+
+                <div class="customer-modal-body">
+
+                    <h3>Customer Information</h3>
+
+                    <p>
+                        Please enter your information
+                        before adding products to your cart.
+                    </p>
+
+                    <form id="customerInfoForm">
+
+                        <label for="modalCustomerName">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="modalCustomerName"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                        <label for="modalCustomerEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="modalCustomerEmail"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                        <p id="customerModalError"></p>
+
+                        <button type="submit" class="modal-submit">
+                            Continue
+                        </button>
+
+                        <button type="button" class="modal-cancel">
+                            Cancel
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        const form = modal.querySelector("#customerInfoForm");
+        const closeButton = modal.querySelector(".modal-close");
+        const cancelButton = modal.querySelector(".modal-cancel");
+        const errorMessage = modal.querySelector("#customerModalError");
+
+        function closeModal(data = null) {
+            modal.remove();
+            resolve(data);
+        }
+
+        closeButton.addEventListener("click", () => {
+            closeModal();
+        });
+
+        cancelButton.addEventListener("click", () => {
+            closeModal();
+        });
+
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        form.addEventListener("submit", (event) => {
+
+            event.preventDefault();
+
+            const name = modal.querySelector(
+                "#modalCustomerName"
+            ).value.trim();
+
+            const email = modal.querySelector(
+                "#modalCustomerEmail"
+            ).value.trim();
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!name) {
+                errorMessage.textContent =
+                    "Please enter your name.";
+                return;
+            }
+
+            if (!emailPattern.test(email)) {
+                errorMessage.textContent =
+                    "Please enter a valid email address.";
+                return;
+            }
+            // Save customer information for checkout
+            localStorage.setItem("fashionCenterCustomer", JSON.stringify({
+                name: name,
+                email: email
+            }));
+            closeModal({
+                name: name,
+                email: email
+            });
+
+        });
+
+    });
+}
+
+// ==========================================
 // ADD PRODUCT TO SHOPPING CART
 // ==========================================
 
-
 async function addToCart(productId) {
+
     try {
-        // First request: try adding product to existing cart
         let response = await fetch(
             `${API_BASE}/cart.php`,
             {
@@ -307,34 +442,18 @@ async function addToCart(productId) {
 
         let result = await response.json();
 
-        // First-time guest: request customer information
+        // First-time guest
         if (response.status === 409 && result.needs_customer) {
 
-            const customerName = prompt(
-                'Please enter your name:'
-            );
+            // Show custom modal
+            const customer = await showCustomerModal();
 
-            if (!customerName || !customerName.trim()) {
+            // Customer cancelled
+            if (!customer) {
                 return;
             }
 
-            const customerEmail = prompt(
-                'Please enter your email address:'
-            );
-
-            if (!customerEmail || !customerEmail.trim()) {
-                return;
-            }
-
-            // Validate email format
-            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-            if (!emailPattern.test(customerEmail.trim())) {
-                alert('Please enter a valid email address.');
-                return;
-            }
-
-            // Second request: create guest cart and add product
+            // Create guest cart and add product
             response = await fetch(
                 `${API_BASE}/cart.php`,
                 {
@@ -346,8 +465,8 @@ async function addToCart(productId) {
                     body: JSON.stringify({
                         product_id: productId,
                         quantity: 1,
-                        customer_name: customerName.trim(),
-                        customer_email: customerEmail.trim()
+                        customer_name: customer.name,
+                        customer_email: customer.email
                     })
                 }
             );
@@ -358,7 +477,8 @@ async function addToCart(productId) {
         // Check response
         if (!response.ok || !result.success) {
             throw new Error(
-                result.message || 'Unable to add product to cart.'
+                result.message ||
+                'Unable to add product to cart.'
             );
         }
 
@@ -372,10 +492,17 @@ async function addToCart(productId) {
         alert(result.message);
 
     } catch (error) {
+
         console.error('Add to cart error:', error);
-        alert(error.message || 'Unable to add product to cart.');
+
+        alert(
+            error.message ||
+            'Unable to add product to cart.'
+        );
+
     }
 }
+
 
 
 

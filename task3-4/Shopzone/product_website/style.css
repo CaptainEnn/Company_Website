@@ -287,3 +287,185 @@ main {
         height: 280px;
     }
 }
+
+/* ==========================================
+   CUSTOMER INFORMATION MODAL
+========================================== */
+
+.customer-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+    padding: 20px;
+
+    animation: modalFadeIn 0.25s ease;
+}
+
+.customer-modal {
+    width: 100%;
+    max-width: 430px;
+
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+
+    animation: modalSlideIn 0.3s ease;
+}
+
+/* Header */
+
+.customer-modal-header {
+    background: #222;
+    color: white;
+
+    padding: 20px 25px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.customer-modal-header h2 {
+    color: #00c896;
+    font-size: 22px;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+
+    color: white;
+    font-size: 28px;
+
+    cursor: pointer;
+}
+
+/* Body */
+
+.customer-modal-body {
+    padding: 28px;
+}
+
+.customer-modal-body h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.customer-modal-body p {
+    color: #777;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Form */
+
+.customer-modal-body label {
+    display: block;
+    font-weight: 600;
+    margin: 15px 0 7px;
+}
+
+.customer-modal-body input {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid #ddd;
+    border-radius: 7px;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: border 0.2s;
+}
+
+.customer-modal-body input:focus {
+    border-color: #00c896;
+    box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.12);
+}
+
+/* Error message */
+
+#customerModalError {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+/* Buttons */
+
+.modal-submit,
+.modal-cancel {
+    width: 100%;
+    padding: 13px;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.modal-submit {
+    background: #00c896;
+    color: white;
+}
+
+.modal-submit:hover {
+    background: #009f76;
+}
+
+.modal-cancel {
+    background: #f1f1f1;
+    color: #444;
+}
+
+.modal-cancel:hover {
+    background: #e2e2e2;
+}
+
+/* Animations */
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+    .customer-modal-body {
+        padding: 20px;
+    }
+
+    .customer-modal-header h2 {
+        font-size: 19px;
+    }
+}

@@ -257,7 +257,7 @@ include '../includes/header.php';
         <?php endif; ?>
     </div>
 
-    <button class="bg-blue-600 text-white px-6 py-3 rounded-lg">
+    <button class="bg-blue-600 text-black px-6 py-3 rounded-lg">
         Save Product
     </button>
 
