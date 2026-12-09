@@ -86,7 +86,7 @@ $comments = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                    value="<?= (int)$item['id'] ?>">
 
                             <button type="submit"
-                                    class="bg-red-500 text-white px-3 py-2 rounded">
+                                    class="bg-red-500 text-black px-3 py-2 rounded">
                                 Delete
                             </button>
                         </form>
