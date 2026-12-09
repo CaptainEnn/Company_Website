@@ -45,7 +45,7 @@ include '../includes/header.php';
         class="border p-3 rounded-lg flex-1"
     >
 
-    <button class="bg-blue-600 text-white px-5 rounded-lg">
+    <button class="bg-blue-600 text-black px-5 rounded-lg">
         Search
     </button>
 
@@ -132,7 +132,7 @@ include '../includes/header.php';
             href="?page=<?= $i ?>&search=<?= urlencode($search) ?>"
             class="border px-4 py-2 rounded
             <?= $i === $pageInfo['current']
-                ? 'bg-blue-600 text-white'
+                ? 'bg-blue-600 text-black'
                 : 'bg-white' ?>"
         >
             <?= $i ?>
