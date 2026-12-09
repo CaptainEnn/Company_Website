@@ -23,7 +23,24 @@ header {
 
 header h1,
 header span {
-    color: #2B662D;
+    color: #00c896;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo svg {
+    width: 32px;
+    height: 32px;
+    color: #00c896;
+    flex-shrink: 0;
+}
+
+.logo h1 {
+    margin: 0;
 }
 
 nav {
@@ -37,7 +54,7 @@ nav a {
 }
 
 nav a:hover {
-    color: #2B662D;
+    color: #00c896;
 }
 
 .hero {
@@ -72,7 +89,7 @@ nav a:hover {
 
 .search-box button {
     padding: 14px 25px;
-    background: #2B662D;
+    background: #00c896;
     border: none;
     cursor: pointer;
     border-radius: 0 5px 5px 0;
@@ -81,7 +98,7 @@ nav a:hover {
 .search-box button,
 .sidebar button:hover,
 #commentForm button {
-    background: #2B662D;
+    background: #00c896;
     color: #FFFFFF;
 }
 .search-box button:hover,

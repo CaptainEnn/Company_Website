@@ -26,6 +26,23 @@ header h1 {
     color: #00c896;
 }
 
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo svg {
+    width: 32px;
+    height: 32px;
+    color: #00c896;
+    flex-shrink: 0;
+}
+
+.logo h1 {
+    margin: 0;
+}
+
 .search-container {
     display: flex;
     flex: 1;

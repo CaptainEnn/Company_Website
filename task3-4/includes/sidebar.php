@@ -36,7 +36,6 @@
         class="block p-3 rounded-lg hover:bg-gray-100">
             Blog Comments
         </a>
-        
         <a href="../../public/admin/users"
            class="block p-3 rounded-lg hover:bg-gray-100">
             Website Management
