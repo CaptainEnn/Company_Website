@@ -18,7 +18,7 @@ $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </div>
 
     <a href="blog-create.php"
-       class="bg-blue-600 text-white px-4 py-2 rounded-lg">
+       class="bg-blue-600 text-black px-4 py-2 rounded-lg">
         + Add New Post
     </a>
 </div>
