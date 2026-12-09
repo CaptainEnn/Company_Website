@@ -151,7 +151,7 @@ include '../includes/header.php';
 
         </select>
 
-        <button class="bg-blue-600 text-white px-5 py-3 rounded-lg ml-2">
+        <button class="bg-blue-600 text-black px-5 py-3 rounded-lg ml-2">
             Update Status
         </button>
 
