@@ -46,7 +46,7 @@ include '../includes/header.php';
     <h2 class="text-2xl font-bold">Products</h2>
 
     <a href="product-form.php"
-       class="bg-blue-600 text-white px-5 py-3 rounded-lg">
+       class="bg-blue-600 text-black px-5 py-3 rounded-lg">
         + Add Product
     </a>
 
